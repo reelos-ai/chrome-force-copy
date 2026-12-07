@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>自在复制 · 正文识别测试页</title>
+<style>
+  body { margin: 0; font: 17px/1.9 system-ui; color: #24352d; background: #fafbf8; }
+  .site-header { padding: 18px 40px; border-bottom: 1px solid #ddd; }
+  .layout { display: grid; grid-template-columns: 290px minmax(0, 850px); gap: 60px; padding: 32px; }
+  .course-catalog { background: #eee; padding: 24px; }
+  .course-catalog a { display: block; margin: 12px 0; }
+  .cover { padding: 28px; background: #d8e3cc; }
+  .lesson-article { background: white; padding: 30px; }
+  .lesson-article h1 { color: rgb(21, 90, 62); font-size: 30px; }
+  .article-body { font-family: Georgia, serif; }
+  .article-body strong { color: rgb(165, 46, 31); }
+  .article-body th, .article-body td { padding: 8px; border: 1px solid #777; }
+  .article-body table { border-collapse: collapse; }
+  .audio-player, .related, .comments { background: #eee; padding: 15px; }
+  [hidden] { display: none !important; }
+</style>
+<header class="site-header"><nav>站点导航污染：<a href="#home">首页</a> <a href="#account">账户充值</a> <a href="#search">课程搜索</a></nav></header>
+<div class="layout">
+  <aside class="course-catalog"><h2>左侧课程目录污染</h2><div id="catalog-items"></div></aside>
+  <main class="reading-area">
+    <div class="cover">正文外封面污染</div>
+    <article class="lesson-article" id="target-article">
+      <header><h1>正文标题：如何做好一次决策</h1><p class="byline">作者：测试作者</p></header>
+      <div class="audio-player"><button>播放音频控件污染</button><span>课程录音文件污染.mp3</span></div>
+      <nav class="toc">文章目录污染：<a href="#first">分析问题</a> <a href="#second">寻找证据</a></nav>
+      <div class="article-body" id="article-body">
+        <p id="body-first">正文开始标记。每一次决策都需要先分清事实和判断。我们可以把问题写下来，说明希望改变什么，再找出目前真正知道的信息。这个过程不要求马上得到答案，而是让不同的想法有机会被比较，让每个选择背后的假设能够被看见。</p>
+        <h2 id="first">先确定真正的问题</h2>
+        <p>当多个方案同时出现时，先写下共同的目标，再分别记录需要付出的时间和精力。<strong>重要的判断需要保留证据。</strong>如果信息还不充分，可以选择一次成本较小的尝试，通过结果修正最初的理解，而不是把猜测当作已经确认的事实。</p>
+        <h2 id="second">把经验整理为下一步行动</h2>
+        <p>行动结束后，回到最开始的问题，检查哪些判断得到了支持，哪些地方仍然需要寻找新的材料。好的记录既包括成功的步骤，也包括不符合预期的情况。这样，下一次面对相似问题时，我们就能看到自己的思考如何变化。正文结束标记。</p>
+        <ul id="article-list"><li id="manual-list-item">仅复制这一项</li><li>相邻列表项污染</li></ul>
+        <ol start="7"><li>编号前项污染</li><li id="manual-numbered-list-item">仅复制编号八</li><li>编号后项污染</li></ol>
+        <table><tr><th>阶段</th><th>行动</th></tr><tr><td id="manual-cell">仅复制这一格</td><td>相邻单元格污染</td></tr></table>
+        <p><a href="../README.md">参考资料链接</a><img src="../icons/icon32.png" alt="正文插图" width="32" height="32"></p>
+        <p hidden>隐藏正文污染</p>
+        <footer>正文脚注：保留出处信息</footer>
+      </div>
+      <section class="related"><h2>推荐阅读污染</h2><a href="#other">其他课程</a></section>
+      <section class="comments"><h2>评论区污染</h2><p>读者讨论污染</p></section>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">站点页脚污染</footer>
+<template id="generic-fixture">
+  <div class="sidebar"><h2>无语义侧栏污染</h2><p>课程一 课程二 课程三</p></div>
+  <div class="reading-area">
+    <div class="article-title"><h1>通用容器文章标题</h1><p class="byline">通用容器作者</p></div>
+    <div class="article-body">
+      <p>通用正文第一段。这篇文章没有使用语义化的 article 标签，但文字仍然形成了连续的内容。我们通过多个自然段讨论如何观察变化、记录证据和比较选择，希望复制时可以保留真实的段落，不把旁边的目录和页面按钮一起带走。</p>
+      <p>通用正文第二段。随着阅读深入，文章还会包含新的问题与实例。把相关材料放在同一个区域，能够帮助读者理解前后关系；复制正文时也应该尽量保留这种关系，避免只得到其中某一个段落或者只有文章的标题。</p>
+    </div>
+    <div class="comments">通用评论污染</div>
+  </div>
+</template>
+<template id="ambiguous-fixture"><nav><a href="#a">首页</a> <a href="#b">课程</a></nav><div><button>立即登录</button><p>欢迎访问。</p></div></template>
+<template id="manual-fixture">
+  <div>所选区域外污染</div>
+  <section id="manual-region"><h2>手动区域标题</h2><p>手动区域正文</p><nav>手动区域内目录应保留</nav><span hidden>手动区域隐藏污染</span></section>
+  <div>所选区域外尾部污染</div>
+</template>
+<template id="dedao-fixture">
+  <header><nav>得到站点导航污染</nav></header>
+  <aside class="course-catalog">得到左侧目录污染：第一讲 第二讲 第三讲 第四讲</aside>
+  <main>
+    <div class="article-body-wrap">
+      <div class="pageControl">得到翻页控件污染</div>
+      <div>
+        <div class="article-cover">得到文章封面污染</div>
+        <div class="article-title">得到结构测试标题：观察与记录</div>
+        <div class="article-info">得到结构测试作者</div>
+      </div>
+      <div class="article-body">
+        <div class="iget_rich-text-panel--container">
+          <div class="editor-show">
+            <div class="dd-audio"><span>得到录音文件污染.mp3</span><button>播放</button></div>
+            <h2>正文的第一步</h2>
+            <p>得到正文开始标记。观察一个新问题时，可以先记录发生的事情，再区分事实、推测和期待。这样的记录不需要复杂的格式，但应保留足够的背景，让我们之后能够回到当时的情境，检查自己的理解是否完整。</p>
+            <p>得到正文结束标记。在比较不同选择时，也可以写下各自的理由和仍然不确定的地方。通过持续的小规模尝试，我们能积累新的证据，再决定下一步行动，而不是只凭一次印象就得出最后的判断。</p>
+            <ul><li>得到正文列表内容</li></ul>
+            <div class="elite-module"><h2>得到要点回顾标题</h2><div class="elite-add-to-note">得到要点操作控件污染</div><ol><li>得到要点回顾内容：保留事实和理由。</li></ol></div>
+            <div class="em-menu-wrapper-select">得到要点操作控件污染</div>
+          </div>
+        </div>
+      </div>
+      <div class="article-time-info">得到发布时间：2026 年 12 月 7 日</div>
+      <div class="my-comment">得到个人笔记编辑污染</div>
+      <div class="message-v2"><h2>得到留言区污染</h2><p>得到读者留言污染</p></div>
+    </div>
+  </main>
+</template>
+<script>
+  const catalog = document.getElementById("catalog-items");
+  for (let index = 1; index <= 80; index++) {
+    const link = document.createElement("a");
+    link.href = `#lesson-${index}`;
+    link.textContent = `${index} 左侧课程目录污染：练习如何面对新的问题与选择，课程介绍和学习进度`;
+    catalog.append(link);
+  }
+</script>
+</html>

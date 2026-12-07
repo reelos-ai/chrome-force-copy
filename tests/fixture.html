@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>自在复制 · 防复制测试页</title>
+<style>
+body { font: 16px/1.8 system-ui; max-width: 760px; margin: 60px auto; padding: 24px; color: #26382f; }
+#locked { user-select: none !important; -webkit-user-select: none !important; padding: 24px; background: #eef2e8; border-radius: 14px; }
+textarea, input { display: block; width: 100%; padding: 12px; margin: 12px 0; }
+#rich { color: rgb(31, 77, 121); font-family: Georgia, serif; }
+#rich h2 { color: rgb(148, 36, 54); font-size: 28px; }
+#rich .highlight { color: rgb(180, 60, 20); background-color: rgb(255, 244, 170); font-weight: 700; }
+#rich table { border-collapse: collapse; }
+#rich td, #rich th { border: 2px solid rgb(31, 77, 121); padding: 8px; }
+#rich .hidden-copy { display: none; }
+#rich-paste { min-height: 100px; border: 1px solid #ccc; padding: 16px; }
+</style>
+<h1>自在复制 · 防复制测试页</h1>
+<p>这里模拟禁止选中、右键、快捷键，以及复制时替换文本。</p>
+<article id="locked" onselectstart="return false" oncontextmenu="return false" oncopy="return false">
+  <h2>把文字还给阅读者</h2>
+  <p id="sample">这是一段可以自由复制的中文。Hello, Force Copy! 你好，世界 🌿</p>
+</article>
+<section id="rich">
+  <h2>保留标题格式</h2>
+  <p id="partial">前缀<span class="highlight" onclick="window.fixtureClicked = true">强调文字与颜色</span><em>斜体内容</em>后缀</p>
+  <p id="inherited">继承字体与颜色的文字</p>
+  <p><a href="../README.md#usage">相对地址链接</a> <a href="javascript:alert('do-not-copy')">危险地址应移除</a></p>
+  <ol start="3"><li>第三项</li><li>第四项</li></ol>
+  <blockquote>保留引用格式</blockquote>
+  <table><thead><tr><th>项目</th><th>状态</th></tr></thead><tbody><tr><td>富文本</td><td>通过</td></tr></tbody></table>
+  <p><img id="rich-image" src="../icons/icon32.png" alt="插件图标" width="32" height="32" onerror="window.fixtureImageError = true"></p>
+  <details id="collapsed"><summary>折叠区可见标题</summary><p id="collapsed-body">collapsed-secret</p><summary>collapsed-extra-summary-secret</summary></details>
+  <p class="hidden-copy">hidden-copy-secret</p>
+  <p hidden>hidden-attribute-secret</p>
+  <input type="password" value="rich-password-secret">
+  <script>window.fixtureScriptMarker = "script-copy-secret";</script>
+</section>
+<label>编辑器（启用后仍应正常编辑）<textarea id="editor">编辑器中的文字</textarea></label>
+<label>密码（插件不会提取）<input id="password" type="password" value="fixture-only-secret"></label>
+<label>在这里粘贴验证<textarea id="paste" placeholder="粘贴复制结果"></textarea></label>
+<p>富文本粘贴验证：</p><div id="rich-paste" contenteditable="true" aria-label="富文本粘贴验证"></div>
+<script>
+window.fixtureCopies = 0;
+window.addEventListener("copy", (event) => {
+  if (event.target.closest?.("textarea,input,[contenteditable]")) return;
+  window.fixtureCopies += 1;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  event.clipboardData?.setData("text/plain", "此网站禁止复制");
+}, true);
+document.addEventListener("contextmenu", (event) => event.preventDefault());
+document.addEventListener("keydown", (event) => {
+  if ((event.ctrlKey || event.metaKey) && /^(c|a)$/i.test(event.key) && !event.target.closest?.("textarea,input,[contenteditable]")) event.preventDefault();
+});
+</script>
+</html>

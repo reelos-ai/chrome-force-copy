@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>自在复制</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header><span class="mark" aria-hidden="true">字</span><div><h1>自在复制</h1><p>让网页文字，随手可取。</p></div></header>
+  <main>
+    <div class="site"><span id="dot"></span><span id="site">正在读取当前网页…</span></div>
+    <button id="unlock" class="primary" disabled>解除此页限制 <span>↗</span></button>
+    <p class="hint">启用后，在网页按 ⌘ / Ctrl + C 可连同格式一起复制。</p>
+    <label class="format-option"><input id="rich-copy" type="checkbox" checked disabled>保留原文格式</label>
+    <p class="format-hint">用于下方复制按钮；取消勾选则复制纯文本。</p>
+    <section class="content-tools" aria-label="复制正文或指定区域">
+      <div class="actions">
+        <button id="article" class="recommended" disabled>复制正文</button>
+        <button id="pick-region" disabled>手动选择区域</button>
+      </div>
+      <p class="content-hint">正文模式自动排除目录、导航与侧栏。<br>手动：悬停后用 ↑ 扩大、↓ 缩小，点击确认，再打开插件复制。</p>
+      <button id="copy-region" class="region-copy" hidden disabled>复制所选区域</button>
+    </section>
+    <div class="actions">
+      <button id="selection" disabled>复制选中内容</button>
+      <button id="page" disabled>复制整页内容</button>
+    </div>
+    <button id="restore" class="restore" disabled>恢复网页原有行为</button>
+    <p id="status" role="status" aria-live="polite">仅在你点击后访问当前页面。</p>
+    <section id="fallback" hidden>
+      <label for="manual">自动复制失败，可在下方手动复制纯文本：</label>
+      <textarea id="manual" rows="5" readonly spellcheck="false"></textarea>
+    </section>
+  </main>
+  <footer><span>本地处理 · 无上传</span><span>Alt + Shift + C 解锁</span></footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
